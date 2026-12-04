@@ -13,7 +13,7 @@ const data: Record<string, BackstoryInfo> = rawData
 
 function createOtherListItems(otherData:string[]) {
   return otherData.map((otherNote:string)=>{
-    return <dt>{otherNote}</dt>
+    return <dt key={otherNote}>{otherNote}</dt>
   })
 }
 

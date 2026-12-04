@@ -9,10 +9,17 @@ interface ControlStateTerms {
   setEnemyTextNote: React.Dispatch<React.SetStateAction<string>>
   setMysteryTextNote: React.Dispatch<React.SetStateAction<string>>
   setMobileDisplayNotes: React.Dispatch<React.SetStateAction<boolean>>
+  setThreatStrength: React.Dispatch<React.SetStateAction<string>>
+  setThreatDexterity: React.Dispatch<React.SetStateAction<string>>
+  setThreatDoom: React.Dispatch<React.SetStateAction<string>>
+  setThreatWeapon: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export default function NewGameButton({
-  setMobileDisplayNotes, setSelectedGlyphs, setCharacter, setBackstory, setOldGod, setEnemyTextNote, setMysteryTextNote}
+  setMobileDisplayNotes, setSelectedGlyphs, setCharacter, setBackstory, setOldGod, setEnemyTextNote, setMysteryTextNote, setThreatStrength,
+  setThreatDexterity,
+  setThreatDoom,
+  setThreatWeapon}
   :ControlStateTerms) {
 
   const resetNewGame = ()=> {
@@ -23,6 +30,10 @@ export default function NewGameButton({
     setEnemyTextNote('')
     setMysteryTextNote('')
     setMobileDisplayNotes(false)
+    setThreatStrength('')
+    setThreatDexterity('')
+    setThreatDoom('0')
+    setThreatWeapon(false)
   }
 
   return (

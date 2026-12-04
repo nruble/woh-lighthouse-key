@@ -67,13 +67,16 @@
             background-color:transparent;
             image-rendering: pixelated;
           }
-          &:hover, &:focus {
+          &:hover {
             cursor: pointer;
             &:after {
               background-color:theme-color(dark);
               -webkit-mask: url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
               mask: url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
             }
+          }
+          &:focus-visible, &[data-selected="true"]:focus-visible {
+            outline: 2px solid theme-color(accent);
           }
           .control-panel-glyph-img {
             width:48px;
@@ -92,7 +95,7 @@
               mask: url('../assets/shading/gridshade_tight@3x.png') top left / 24px 24px repeat;
             }
           }
-          &[data-selected="true"]:hover, &[data-selected="true"]:focus{
+          &[data-selected="true"]:hover{
             &:after {
               background-color:theme-color(dark);
               -webkit-mask: 
@@ -124,6 +127,7 @@
       .control-panel-select {
         width:100%;
         text-align: left;
+        color:theme-color(dark);
         background-color: theme-color(light);
         border:2px solid theme-color(dark);
         border-bottom-width: 4px;
@@ -141,6 +145,9 @@
         &:hover {
           background: theme-color(light);
           cursor: pointer;
+        }
+        &:focus-visible {
+          outline:2px solid theme-color(accent);
         }
         selectedcontent {
           overflow: hidden;
@@ -200,9 +207,9 @@
         image-rendering: pixelated;
         padding:6px 20px;
         position: relative;
-        background-color: theme-color(light);
         height:36px;
         background-color: theme-color(shade);
+        font-weight:500;
         &:before {
           content:'';
           position:absolute;
@@ -219,6 +226,9 @@
             -webkit-mask: url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
             mask: url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
           }
+        }
+        &:focus-visible {
+          outline:2px solid theme-color(accent);
         }
         &:active {
           border-bottom-width: 2px;

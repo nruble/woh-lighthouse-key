@@ -23,6 +23,7 @@
         display:block;
         width:56px;
         height:56px;
+        -webkit-mask: url('../assets/lighthousekey_icon@2x.png') center / 56px 56px no-repeat;
         mask: url('../assets/lighthousekey_icon@2x.png') center / 56px 56px no-repeat;
         background-color:theme-color(dark);
       }
@@ -49,11 +50,12 @@
         font-family: 'SilverPixel';
         font-size:19px;
         font-weight:normal;
-        letter-spacing: 0.01rem;
+        letter-spacing: 0.025em;
         position: relative;
         left:0.5px;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        //filter:drop-shadow(0.5px 0 0 theme-color(dark));
       }
     }
   }
@@ -71,6 +73,9 @@
       drop-shadow(2px 0 0 theme-color(light))
     ;
     margin-right:8px;
+    &:focus-visible {
+      outline:2px solid theme-color(accent);
+    }
     .palette-button-grid {
       display:grid;
       grid-template-columns: 1fr 1fr;

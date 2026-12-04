@@ -39,6 +39,10 @@ export default function App() {
   const [enemyTextNote, setEnemyTextNote] = useLocalStorageState<string>('enemytextnote', '')
   const [mysteryTextNote, setMysteryTextNote] = useLocalStorageState<string>('mystertextnote', '')
   const [mobileDisplayNotes, setMobileDisplayNotes] = useLocalStorageState<boolean>('mobiledisplaystate', false, setBoolStore)
+  const [threatStrength, setThreatStrength] = useLocalStorageState<string>('threatstrength', '')
+  const [threatDexterity, setThreatDexterity] = useLocalStorageState<string>('threatdexterity', '')
+  const [threatDoom, setThreatDoom] = useLocalStorageState<string>('threatdoom', '0')
+  const [threatWeapon, setThreatWeapon] = useLocalStorageState<boolean>('threatweapon', false, setBoolStore)
 
   useEffect(()=>{
     document.documentElement.dataset.theme = theme
@@ -64,6 +68,10 @@ export default function App() {
           setMysteryTextNote={setMysteryTextNote}
           mobileDisplayNotes={mobileDisplayNotes}
           setMobileDisplayNotes={setMobileDisplayNotes}
+          setThreatStrength={setThreatStrength}
+          setThreatDexterity={setThreatDexterity}
+          setThreatDoom={setThreatDoom}
+          setThreatWeapon={setThreatWeapon}
           />
         <NoteDisplay 
           selectedGlyphs={selectedGlyphs} 
@@ -75,6 +83,14 @@ export default function App() {
           mysteryTextNote={mysteryTextNote}
           setMysteryTextNote={setMysteryTextNote}
           mobileDisplayNotes={mobileDisplayNotes}
+          threatStrength={threatStrength}
+          setThreatStrength={setThreatStrength}
+          threatDexterity={threatDexterity}
+          setThreatDexterity={setThreatDexterity}
+          threatDoom={threatDoom}
+          setThreatDoom={setThreatDoom}
+          threatWeapon={threatWeapon}
+          setThreatWeapon={setThreatWeapon}
         />
         {mobileDisplayNotes && 
           <NewGameButton 
@@ -85,6 +101,10 @@ export default function App() {
             setOldGod={setOldGod}
             setEnemyTextNote={setEnemyTextNote}
             setMysteryTextNote={setMysteryTextNote} 
+            setThreatStrength={setThreatStrength}
+            setThreatDexterity={setThreatDexterity}
+            setThreatDoom={setThreatDoom}
+            setThreatWeapon={setThreatWeapon}
           />
         }
       </main>

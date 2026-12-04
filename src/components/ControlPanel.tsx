@@ -6,12 +6,6 @@ import oldgods from '../data/oldgods.json'
 import type { Key } from 'react'
 import { ToggleButton, ToggleButtonGroup, Separator, Button } from 'react-aria-components'
 
-type GlyphData = {
-  name: string,
-  description: string,
-  iconUrl: string,
-  type: string
-}
 interface ControlStateTerms {
   selectedGlyphs: Set<string>
   setSelectedGlyphs: React.Dispatch<React.SetStateAction<Set<string>>>
@@ -25,8 +19,49 @@ interface ControlStateTerms {
   setMysteryTextNote: React.Dispatch<React.SetStateAction<string>>
   mobileDisplayNotes:boolean
   setMobileDisplayNotes: React.Dispatch<React.SetStateAction<boolean>>
+  setThreatStrength: React.Dispatch<React.SetStateAction<string>>
+  setThreatDexterity: React.Dispatch<React.SetStateAction<string>>
+  setThreatDoom: React.Dispatch<React.SetStateAction<string>>
+  setThreatWeapon: React.Dispatch<React.SetStateAction<boolean>>
 }
 
+type GlyphData = {
+  name: string,
+  description: string,
+  iconUrl: string,
+  type: string
+}
+interface CharacterInfo {
+  name: string
+  notes: {
+    posStat: string
+    negStat: string
+    startBonus: string
+    uniqueStatus: string
+    prepItem: string
+    other: string[]
+  }
+  startingStats: {
+      str: string
+      dex: string
+      per: string
+      knw: string
+      chr: string
+      lck: string
+    }
+}
+
+type SelectionOption = {
+  name: string,
+  [key: string]: unknown
+}
+
+//Establishing character data as a record with a string for a key, and CharacterInfo for the value. So I can pull the starting stats to update state for the threat calculator. 
+const charData: Record<string, CharacterInfo> = characters
+
+// Function to loop over the lighthouse symbols and create the buttons in the group. Based on data in the lighthouseglyphs.json file.
+// Glyph images on the buttons are in reality the <span>, with the image applied as a CSS mask. This allows for color swapping to match palettes without extra images or filter tricks.
+// The span is a block of color, masked to match the shape of the image. The image is assigned inline here from the data, while the color is controlled in the SCSS file.
 function createGlyphButtons(glyphDataSet:Array<GlyphData>, selectedGlyphs:Set<string>) {
   const glyphsAtMax = selectedGlyphs.size >= 6
 
@@ -42,14 +77,15 @@ function createGlyphButtons(glyphDataSet:Array<GlyphData>, selectedGlyphs:Set<st
           className={`control-panel-glyph-img`}
           role={"img"}
           aria-label={glyph.description}
-          style={{mask: `url(${glyph.iconUrl}) center / 48px 48px no-repeat`}}
+          style={{WebkitMask: `url(${glyph.iconUrl}) center / 48px 48px no-repeat`, mask: `url(${glyph.iconUrl}) center / 48px 48px no-repeat`}}
         />
       </ToggleButton>  
     )
   })
 }
 
-function createSelectOptions(selectionDataset:Object) {
+//Creates the list of options for each of the dropdown selectors. Typing only cares that key value has a "name", up to you to make sure the data has what else it needs to display elsewhere what's been selected.
+function createSelectOptions(selectionDataset:Record<string, SelectionOption>) {
   return Object.entries(selectionDataset).map((instance, index)=>{
       return <option value={instance[0]} id={instance[0]} key={`${instance[0]}${index}`} className="control-panel-select-option">{instance[1].name}</option>
     })
@@ -62,11 +98,18 @@ export default function ControlPanel({
   oldGod, setOldGod, 
   setEnemyTextNote, 
   setMysteryTextNote, 
-  mobileDisplayNotes,
-  setMobileDisplayNotes
+  mobileDisplayNotes, setMobileDisplayNotes,
+  setThreatStrength,
+  setThreatDexterity,
+  setThreatDoom,
+  setThreatWeapon
 }:ControlStateTerms) {
+
   const updateCharacter = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setCharacter(event.target.value)
+    const id:string = event.target.value || ''
+    setCharacter(id)
+    setThreatStrength(charData[id].startingStats.str || '0')
+    setThreatDexterity(charData[id].startingStats.dex || '0')
   }
   const updateBackstory = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setBackstory(event.target.value)
@@ -82,6 +125,10 @@ export default function ControlPanel({
     setEnemyTextNote('')
     setMysteryTextNote('')
     setMobileDisplayNotes(false)
+    setThreatStrength('')
+    setThreatDexterity('')
+    setThreatDoom('0')
+    setThreatWeapon(false)
   }
 
   const continueForMobile = () => {
@@ -97,7 +144,7 @@ export default function ControlPanel({
     <menu className={`control-panel-container`}>
       <span className='control-panel-gradient'></span>
       <div className={`control-panel-inner-wrap${mobileDisplayNotes ? ' collapse' : ''}`}>
-        <p>This is an assistive planner for WORLD OF HORROR. Match your settings to generate a Lighthouse event requirement to-do list and other helpful notes.</p>
+        <p>This is an assistive planner for WORLD OF HORROR. Match your Lighthouse symbols and settings to generate an end game requirement to-do list and other helpful notes.</p>
         <section className='control-panel-main'>
           <h1>Lighthouse Door Glyphs</h1>
           <ToggleButtonGroup 

@@ -29,7 +29,7 @@ body {
   margin:0;
   &:before {
     content:'';
-    position:absolute;
+    position:fixed;
     min-height:100vh;
     inset:0;
     background-color:transparent;

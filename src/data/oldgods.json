@@ -95,13 +95,33 @@
           "name": "The Trumpets of Shiokawa",
           "choices": [
             "PREPARE: +3% DOOM.",
-            "FIGHT: -1% DOOM gain a random INJURY."
+            "FIGHT: -1% DOOM gain a random INJURY or CURSE."
           ]
         },
         {
           "name": "Cheerleading Routine",
           "choices": [
             "Forced -1 REASON, -1 STAMINA."
+          ]
+        }
+      ]
+    }
+  },
+  "first-nightmare": {
+    "name": "Ikt-Yosis, the First Nightmare",
+    "shortname": "Ikt-Yosis",
+    "notes": {
+      "rule": "Adds unique new dreadful WEIRD WEATHER effects at the start of every mystery.",
+      "ruledetaillist": [
+        "Currently the rule has no effect if WEIRD WEATHER is disabled.",
+        "Unique weather effects are permanent, can reoccur and stack."
+      ],
+      "events": [
+        {
+          "name": "Shifting Ground",
+          "choices": [
+            "EAR TO THE GROUND: PERCEPTION check: +2% DOOM and gain random SPELL on success, +1% DOOM on failure.",
+            "BACK AWAY: -1 STAMINA."
           ]
         }
       ]
@@ -162,7 +182,7 @@
     "name": "Ygothaeg, the Irresistible Gaze",
     "shortname": "Ygothaeg",
     "notes": {
-      "rule": "Each turn 2-3 locations are forbidden; INVESTIGATING there causes an additional +2% DOOM. [Don't Blink] incurs no penalty.",
+      "rule": "Each turn 2-3 locations are forbidden; INVESTIGATING there causes an additional +2% DOOM. “Don't blink…” incurs no penalty.",
       "events": [
         {
           "name": "Irresistible Clouds",
@@ -216,6 +236,13 @@
           ]
         }
       ]
+    }
+  },
+  "war-for-shiokawa": {
+    "name": "The War for Shiokawa",
+    "shortname": "The War for Shiokawa",
+    "notes": {
+      "rule": "You cannot ESCAPE from combat. You and enemies deal +1 damage in combat. Casting spells that cost REASON instead increases DOOM. RESTING causes +2% DOOM compared to the base rate for your difficulty."
     }
   }
 }

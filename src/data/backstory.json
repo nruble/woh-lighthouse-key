@@ -3,7 +3,7 @@
     "name": "World of Horror",
     "notes": {
       "other": [
-        "Default, with no special effects."
+        "Standard playthrough."
       ]
     }
   },
@@ -97,7 +97,7 @@
     "name": "Fatalist",
     "notes": {
       "other": [
-        "Mysteries names are hidden while on the board before they are investigated.",
+        "Mysteries names are hidden on the investigation board.",
         "You must complete mysteries in the order they are arranged on the board."
       ]
     }
@@ -106,7 +106,24 @@
     "name": "Commoner",
     "notes": {
       "other": [
-        "You cannot gain EXPERIENCE in any way or amount."
+        "You cannot gain any EXPERIENCE, and therefore cannot gain levels."
+      ]
+    }
+  },
+  "conspiracy": {
+    "name": "Conspiracy",
+    "notes": {
+      "other": [
+        "Start each mystery with a CONSPIRACY. Complete it for a reward, or ignore it and receive a penalty."
+      ]
+    }
+  },
+  "sleeper": {
+    "name": "Light Sleeper",
+    "notes": {
+      "other": [
+        "Start each mystery with the TIRED status, a CURSE inflicting -1 to all stats.",
+        "TIRED can be removed by RESTING, and is otherwise removed at after the mystery."
       ]
     }
   }

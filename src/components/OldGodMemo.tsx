@@ -1,5 +1,6 @@
 import rawData from '../data/oldgods.json'
 import '../styles/MemoArticles.scss'
+import React from 'react'
 
 interface OldGodInfo {
   name: string
@@ -22,19 +23,19 @@ const data: Record<string, OldGodInfo> = rawData
 
 function createOtherListItems(otherData:string[]) {
   return otherData.map((otherNote:string)=>{
-    return <dd>{otherNote}</dd>
+    return <dd key={otherNote}>{otherNote}</dd>
   })
 }
 
 function createEventListItem(eventData:EventData[]) {
   return eventData.map((thisEvent)=> {
     return (
-    <>
-      <dt>{`[${thisEvent.name.toLocaleUpperCase()}]`}</dt>
+    <React.Fragment key={thisEvent.name}>
+      <dt>{`${thisEvent.name.toLocaleUpperCase()}:`}</dt>
       {thisEvent.choices.map((thisChoice)=>{
-        return <dd>{thisChoice}</dd>
+        return <dd key={thisChoice}>{thisChoice}</dd>
       })}
-    </>)
+    </React.Fragment>)
   })
 }
 
@@ -59,13 +60,15 @@ export default function OldGodMemo({id}:{id: string}){
         {oldGod.notes.ruledetaillist && oldGod.notes.ruledetaillist.length > 0 ? 
         createOtherListItems(oldGod.notes.ruledetaillist)
         : <></>}
+      </dl>
         {oldGod.notes.events ?
         <>
-        <dt><b>Unique Events:</b></dt>
-        {createEventListItem(oldGod.notes.events)}
+        <h3>Unique Events:</h3>
+        <dl>
+          {createEventListItem(oldGod.notes.events)}
+        </dl>
         </> 
         : <></>}
-      </dl>
     </article>
   )
 }

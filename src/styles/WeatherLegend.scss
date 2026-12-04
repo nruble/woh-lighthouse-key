@@ -1,0 +1,56 @@
+.weather-card {
+  display: block;
+  background-color: theme-color(light);
+  min-height:20px;
+  max-width:384px;
+  border-radius: 12px;
+  padding:20px 12px;
+  flex-shrink:0;
+  outline:2px solid theme-color(dark);
+  h3 {
+    margin:0;
+    font-size:14px;
+    font-weight:600;
+    color:theme-color(shade);
+    line-height:1;
+    letter-spacing: -0.015em;
+  }
+  ul {
+    display:flex;
+    flex-direction:column;
+    gap:14px 12px;
+    list-style: none;
+    padding:0;
+    margin-block:10px 0;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    li {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      align-items: center;
+      font-family: 'SilverPixel';
+      font-size:19px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      image-rendering: pixelated;
+      color:theme-color(dark);
+      .weather-icon {
+        width:32px;
+        height:32px;
+        background-color: theme-color(dark);
+        image-rendering: pixelated;
+        flex-shrink: 0;
+      }
+      .weather-text {
+        display: block;
+        position: relative;
+        left:0.5px;
+        top:2px;
+        letter-spacing: 0.025em;
+        padding-inline-start:6px;
+        line-height: 16px;
+      }
+    }
+  }
+}

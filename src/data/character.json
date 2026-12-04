@@ -2,6 +2,8 @@
   "kirie": {
     "name": "Kirie Minami",
     "notes": {
+      "posStat": "KNOWLEDGE",
+      "negStat": "STRENGTH",
       "startBonus": "Begins with 1 random spell.",
       "uniqueStatus": "",
       "prepItem": "[KIRIE'S BAG] While held, alters the action of Forgetting a Spell to lose net 0-1 REASON, gain 1% DOOM, and gain a new random spell.",
@@ -9,164 +11,377 @@
         "The SELF-THERAPY perk increases REASON gained by forgetting spells, shifting BAG usage to gaining 0-1 REASON rather than losing any.", 
         "The spell BRAIN WORMS does not trigger KIRIE'S BAG, serving as a dead end when cycling through random spells."
       ]
+    },
+    "startingStats": {
+      "str": "5",
+      "dex": "7",
+      "per": "7",
+      "knw": "8",
+      "chr": "6",
+      "lck": "6"
     }
   },
   "aiko": {
     "name": "Aiko Takahashi",
     "notes": {
+      "posStat": "DEXTERITY",
+      "negStat": "KNOWLEDGE",
       "startBonus": "Has an innate +10% bonus to Offensive combat action speed.",
       "uniqueStatus": "",
       "prepItem": "[AIKO'S PLUSH TOY] While equipped, Perception and Luck stats temporarily receive -2, and you receive -1 incoming damage.",
       "other": [
-        "Can gain an additional +15% bonus to Offensive action speed with the FAST SWIMMER perk."
+        "Can gain an additional +15% bonus to Offensive action speed with the FAST SWIMMER perk.",
+        "The DISTANCE event at the School offers a LUCK check (EXPLAIN YOURSELF) to obtain the character-exclusive ally AIKO’S FRIEND."
       ]
+    },
+    "startingStats": {
+      "str": "7",
+      "dex": "8",
+      "per": "7",
+      "knw": "5",
+      "chr": "6",
+      "lck": "6"
     }
   },
   "haru": {
     "name": "Haru",
     "notes": {
-      "startBonus": "Begins with CIGARETTES, and the mental curse NICOTINE WITHDRAWAL.",
+      "posStat": "STRENGTH",
+      "negStat": "KNOWLEDGE",
+      "startBonus": "Begins with [CIGARETTES], and gains extra cigarettes when using cigarette consumables.",
       "uniqueStatus": "Gains +1 to outgoing damage while under the NICOTINE RUSH effect.",
       "prepItem": "[CIGARETTE CASE] While held, every investigated location has a 15% chance to add 1 cigarette to the cigarette counter.",
-      "other": []
+      "other": [
+        "Begins with the mental curse NICOTINE WITHDRAWAL. Consuming cigarettes transforms this into NICOTINE RUSH.",
+        "The DEJA VU event at the Mansion leads to a character-exclusive combat encounter against WHITE DEATH.",
+        "Additional cigarette consumables can be purchased from the SHOP, ILLEGAL DEN, and VENDING MACHINE locations.",
+        "The unlockable ally MARIA provides +1 cigarette to the counter each time you defeat an enemy."
+      ]
+    },
+    "startingStats": {
+      "str": "8",
+      "dex": "6",
+      "per": "7",
+      "knw": "5",
+      "chr": "7",
+      "lck": "6"
     }
   },
   "mizuki": {
     "name": "Mizuki Hamasaki",
     "notes": {
+      "posStat": "CHARISMA",
+      "negStat": "STRENGTH",
       "startBonus": "Begins with 1 random ally.",
-      "uniqueStatus": "Requires at least 2 allies present at the end of each mystery, otherwise -2 REASON.",
+      "uniqueStatus": "+1 MAX REASON. Requires at least 2 allies present at the end of each mystery, otherwise -2 REASON.",
       "prepItem": "[VANITY MIRROR] While equipped or held, event choice skill checks are revealed.",
-      "other": []
+      "other": [
+        "The perk FAME increases the speed of all combat actions by 4% per ally.",
+        "The combat action ORDER YOUR ALLIES TO ATTACK scales damage to twice the number of allies, with a chance of dealing 2 fewer.",
+        "Choosing the tattoo option during the FINE PRINT event provides Haru’s IREZUMI perk for a discount in all shops."
+      ]
+    },
+    "startingStats": {
+      "str": "5",
+      "dex": "6",
+      "per": "6",
+      "knw": "6",
+      "chr": "8",
+      "lck": "6"
     }
   },
   "kouji": {
     "name": "Kouji Tagawa",
     "notes": {
-      "startBonus": "Begins with a CAMERA.",
+      "posStat": "PERCEPTION",
+      "negStat": "DEXTERITY",
+      "startBonus": "Begins with a [CAMERA].",
       "uniqueStatus": "",
       "prepItem": "[FILM ROLL] Reusable item that can exchange -1 FUNDS for +10 EXPERIENCE.",
-      "other": []
+      "other": [
+        "The FLASH combat action from an equipped [CAMERA] provides the same dodge chance as the DODGE action.",
+        "The perk FAST HANDS buffs the LOOK FOR IMPROVISED WEAPON combat action to obtain an extra [BRICK] or [EMPTY BOTTLE]."
+      ]
+    },
+    "startingStats": {
+      "str": "7",
+      "dex": "5",
+      "per": "8",
+      "knw": "7",
+      "chr": "6",
+      "lck": "6"
     }
   },
   "mimi": {
     "name": "Mimi",
     "notes": {
-      "startBonus": "Begins with a SCALPEL.",
+      "posStat": "KNOWLEDGE",
+      "negStat": "DEXTERITY",
+      "startBonus": "Begins with a [SCALPEL].",
       "uniqueStatus": "-20% MAX REASON applied to what the full amount should be, impacting upgrades as well as starting total.",
       "prepItem": "[ANATOMY BOOK] Reusable item that can exchange -2 STAMINA for +8 EXPERIENCE, even if the STAMINA loss will kill you.",
-      "other": []
+      "other": [
+        "The status MIMI’S OBSESSION is a curse that can be removed with the [OLD COIN] from the CURIOUS BIRTHMARK backstory.",
+        "Carrying a [DUSTY GRIMOIRE] opens an option in the event LIFE OR LIMB which safely rewards +5 REASON."
+      ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "5",
+      "per": "7",
+      "knw": "8",
+      "chr": "7",
+      "lck": "6"
     }
   },
   "miku": {
     "name": "Miku",
     "notes": {
+      "posStat": "STRENGTH",
+      "negStat": "PERCEPTION",
       "startBonus": "",
       "uniqueStatus": "Permanently gains +1 to all stats for every 20% of DOOM reached for the first time.",
       "prepItem": "[GUITAR] While held, RESTING at home grants an additional +1 REASON and +1% DOOM.",
-      "other": []
+      "other": [
+        "The WATCH IT event offers a CHARISMA check (TERRORIZE HIM) to obtain a [CROWBAR] at the cost of +5% DOOM."
+      ]
+    },
+    "startingStats": {
+      "str": "5",
+      "dex": "4",
+      "per": "3",
+      "knw": "4",
+      "chr": "3",
+      "lck": "6"
     }
   },
   "moriko": {
     "name": "Moriko Ishii",
     "notes": {
-      "startBonus": "Begins with the OLD SHOTGUN.",
+      "posStat": "PERCEPTION",
+      "negStat": "DEXTERITY",
+      "startBonus": "Begins with the [OLD SHOTGUN] and 2 AMMO.",
       "uniqueStatus": "",
       "prepItem": "[BLESSED SHELL] Single use while in combat grants +1 AMMO, +5% DOOM, and +10 damage with the SHOOT action until the end of the current combat.",
-      "other": []
+      "other": [
+        "Carrying a [SHOVEL] opens an option in the Village event ECHOES OF THE PAST, which results in +40 EXP and -4 REASON."
+      ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "4",
+      "per": "6",
+      "knw": "6",
+      "chr": "5",
+      "lck": "6"
     }
   },
   "yashiro": {
     "name": "Yashiro Kawaji",
     "notes": {
-      "startBonus": "Begins with the BRONZE CRUCIFIX.",
-      "uniqueStatus": "Ominous Letter status raises the EXPERIENCE requirement to 120, and offers action to exchange -4 REASON for +3 FAITH, or -2 STAMINA for -3 FAITH.",
+      "posStat": "KNOWLEDGE",
+      "negStat": "CHARISMA",
+      "startBonus": "Begins with the [BRONZE CRUCIFIX].",
+      "uniqueStatus": "OMINOUS LETTER raises the EXPERIENCE requirement to 120, and offers actions to exchange -4 REASON for +3 FAITH, or -2 STAMINA for -3 FAITH.",
       "prepItem": "[MARKED BIBLE] While held, RESTING at home will grant an extra +1 REASON if FAITH is at or above 1, or +1 STAMINA if FAITH is at or below 0.",
       "other": [
         "The unique FAITH stat increases by defeating enemies and solving mysteries, and is lowered equal to damage received in combat.",
-        "Higher FAITH grants additional EXP, MAX STAMINA, and MAX REASON from mystery completion, while negative FAITH values will cause a loss of each instead."
+        "6 or higher FAITH: +2 MAX STAMINA, +2 MAX REASON, +1 DEXTERITY. Gain +20 EXP at end of mystery.", 
+        "1~5 FAITH: +1 MAX STAMINA, +1 MAX REASON. Gain +10 EXP at end of mystery.",
+        "-1~-5 FAITH: -1 MAX STAMINA, -1 MAX REASON. Lose -5 EXP at end of mystery.",
+        "-6 or lower FAITH: -2 MAX STAMINA, -2 MAX REASON, +1 STRENGTH, +1 combat damage. Lose -10 EXP at end of mystery.",
+        "Equipping the [BRONZE CRUCIFIX] allows normal combat with GHOSTS. Breaking it with the USE action inflicts -7 FAITH."
       ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "6",
+      "per": "5",
+      "knw": "7",
+      "chr": "4",
+      "lck": "5"
     }
   },
   "ayaka": {
     "name": "Ayaka Kuroi",
     "notes": {
-      "startBonus": "Begins with the ONYX MEDALLION, which cannot be removed.",
+      "posStat": "KNOWLEDGE",
+      "negStat": "LUCK",
+      "startBonus": "Begins with the [ONYX MEDALLION], which cannot be stored or discarded.",
       "uniqueStatus": "Inflicted with +2 CURSES each mystery, but can use the MEDALLION to cure 1 CURSE per mystery.",
       "prepItem": "[AYAKA'S CHALK] While equipped, grants +2 damage against GHOSTS.",
-      "other": []
+      "other": [
+        "The perk BLOOD MANIA increases combat damage and improves combat action speed based on your number of curses.",
+        "The perk ELDRITCH POSSESSION provides stat bonuses (excluding LUCK) based on your number of curses."
+      ]
+    },
+    "startingStats": {
+      "str": "4",
+      "dex": "5",
+      "per": "4",
+      "knw": "6",
+      "chr": "5",
+      "lck": "3"
     }
   },
   "toshiaki": {
     "name": "Toshiaki Wakamatsu",
     "notes": {
-      "startBonus": "Begins with the NECRONOMICON.",
+      "posStat": "PERCEPTION",
+      "negStat": "STRENGTH",
+      "startBonus": "Begins with the [NECRONOMICON], which cannot be stored or discarded..",
       "uniqueStatus": "",
       "prepItem": "[BOOK STRAP] While equipped, grants +10% combat action speed for each Book held in your inventory.",
-      "other": []
-    }
-  },
-  "juri": {
-    "name": "Juri Okusawa",
-    "notes": {
-      "startBonus": "",
-      "uniqueStatus": "Leveling up costs 50 less EXPERIENCE, but you are pursued by HORROR in an ACTIVE RITUAL.",
-      "prepItem": "[CHECK BOOK] Reusable item that exchanges +3% DOOM for +5 FUNDS.",
       "other": [
-        "The HORROR meter increases at twice the rate of your DOOM increases, and is not lowered by DOOM reduction.",
-        "When HORROR catches up at 100%, EXPERIENCE is locked preventing you from gaining more levels.",
-        "HORROR is lowered by 10% for completing a mystery.",
-        "Obtaining the PREPARE item and using it once results in 16% HORROR progression."
+        "Character perks add spells to the [NECRONOMICON] for additional utility.",
+        "The starting spell passively lowers DOOM by -10% at the end of every mystery. In effect, you have 50% more DOOM meter than other characters.",
+        "The [NECRONOMICON] lacks the book tag, but counts for the benefit of [BOOK STRAP]."
       ]
+    },
+    "startingStats": {
+      "str": "3",
+      "dex": "4",
+      "per": "5",
+      "knw": "4",
+      "chr": "3",
+      "lck": "6"
     }
   },
   "yumiko": {
     "name": "Yumiko Ichimura",
     "notes": {
-      "startBonus": "Begins with the LUCKY BAT, and the minor injury CONCUSSION.",
+      "posStat": "STRENGTH",
+      "negStat": "KNOWLEDGE",
+      "startBonus": "Begins with the [LUCKY BAT], and the minor injury CONCUSSION.",
       "uniqueStatus": "",
       "prepItem": "[BASEBALL] Used in combat, the enemy's POWER is reduced to 0.",
-      "other": []
+      "other": [
+        "Due to the CONCUSSION, starting KNOWLEDGE is effectively 4 until the status ends.",
+        "The damage bonus from the perk SWING AND HIT only applies to weapon attacks.",
+        "[LUCKY BAT] provides +2 LUCK when equipped, giving you access to effectively higher starting LUCK."
+      ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "5",
+      "per": "5",
+      "knw": "5",
+      "chr": "5",
+      "lck": "6"
+    }
+  },
+  "juri": {
+    "name": "Juri Okusawa",
+    "notes": {
+      "posStat": "PERCEPTION",
+      "negStat": "DEXTERITY",
+      "startBonus": "",
+      "uniqueStatus": "Leveling up costs 50 less EXPERIENCE, but you are pursued by HORROR.",
+      "prepItem": "[CHECK BOOK] Reusable item that exchanges +3% DOOM for +5 FUNDS.",
+      "other": [
+        "The HORROR meter increases at twice the rate of your DOOM increases, and is not lowered by DOOM reduction. This meter is overlaid on the ACTIVE RITUAL indicator.",
+        "When HORROR catches you EXPERIENCE is locked at 0 preventing you from gaining more levels.",
+        "HORROR progress is lowered -10% for completing a mystery.",
+        "Obtaining the [CHECK BOOK] and using it once will result in 16% HORROR progression."
+      ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "4",
+      "per": "7",
+      "knw": "5",
+      "chr": "5",
+      "lck": "6"
     }
   },
   "kiriko": {
     "name": "Kiriko Yoshiya",
     "notes": {
-      "startBonus": "Begins with a [TAROT DECK].",
+      "posStat": "LUCK",
+      "negStat": "DEXTERITY",
+      "startBonus": "Begins with a [TAROT DECK], which cannot be stored or discarded. ",
       "uniqueStatus": "",
-      "prepItem": "",
+      "prepItem": "Random option of [BANDAGE], [ENERGY DRINK], or [WOODEN BAT].",
       "other": [
-        "Futher details of TAROT DECK etc, pending."
+        "Draw cards from the deck, choosing to place them Upright or Reversed for different effects.",
+        "Always begins with THE FOOL drawn ready to place, selecting when and for what cost more cards are drawn."
       ]
+    },
+    "startingStats": {
+      "str": "5",
+      "dex": "7",
+      "per": "7",
+      "knw": "8",
+      "chr": "6",
+      "lck": "6"
     }
   },
   "satoshi": {
     "name": "Satoshi Muramatsu",
     "notes": {
+      "posStat": "DEXTERITY",
+      "negStat": "PERCEPTION",
       "startBonus": "",
       "uniqueStatus": "Receives -1 damage from EVENT outcomes, down to a minimum of 1.",
-      "prepItem": "No custom item: Randomly obtains either a [BANDAGE], [ENERGY DRINK], or [WOODEN BAT].",
+      "prepItem": "Random option of [BANDAGE], [ENERGY DRINK], or [WOODEN BAT].",
       "other": []
+    },
+    "startingStats": {
+      "str": "7",
+      "dex": "8",
+      "per": "6",
+      "knw": "4",
+      "chr": "4",
+      "lck": "5"
     }
   },
   "makoto": {
     "name": "Makoto Yamauchi",
     "notes": {
+      "posStat": "KNOWLEDGE",
+      "negStat": "CHARISMA",
       "startBonus": "",
-      "uniqueStatus": "Details of unique perk MEAT PUPPET pending.",
-      "prepItem": "",
-      "other": []
+      "uniqueStatus": "Select USE on the MEAT PUPPET status to restore +1 STAMINA and +1 REASON for +2% DOOM. All other sources of healing are reduced by -1 down to a minimum of 0. ",
+      "prepItem": "Random option of [BANDAGE], [ENERGY DRINK], or [WOODEN BAT].",
+      "other": [
+        "The MEAT PUPPET status can be cured, requiring 2 specific mysteries on your board:",
+        "First, complete FREAKY FEATURE OF FOUND FOOTAGE with either Ending A or C to obtain the [FOREST TAPES].",
+        "Next, start FAR-OUT FABLE OF A FEAR FESTIVAL with [FOREST TAPES] held in your inventory.",
+        "From the village map select CHECK OUT THE MYSTERIOUS BUILDING. During this interaction, hand over the [FOREST TAPES].",
+        "The status will be removed, and you'll gain JUNPEI as an ally."
+      ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "7",
+      "per": "6",
+      "knw": "7",
+      "chr": "4",
+      "lck": "6"
     }
   },
   "kana": {
     "name": "Kana",
     "notes": {
-      "startBonus": "Begins with a SOFT DRINK.",
-      "uniqueStatus": "MAX STAMINA and MAX REASON are capped at 8. When either stat reaches 0, instead of dying the stat is reset to 8 and you gain +5% DOOM.",
-      "prepItem": "No custom item: Randomly obtains either a [BANDAGE], [ENERGY DRINK], or [WOODEN BAT].",
+      "posStat": "CHARISMA",
+      "negStat": "PERCEPTION",
+      "startBonus": "Begins with a [SOFT DRINK].",
+      "uniqueStatus": "MAX STAMINA and MAX REASON are fixed at 8. You cannot lose from loss of health; when either stat reaches 0, instead it is reset to 8 and you gain +5% DOOM.",
+      "prepItem": "Random option of [BANDAGE], [ENERGY DRINK], or [WOODEN BAT].",
       "other": [
-        "The first time STAMINA or REASON reaches 0, gain an additional unique status which tracks the number of death's cheated."
+        "The first time STAMINA or REASON reaches 0, gain an additional status which tracks the number of death's cheated.",
+        "MAX STAMINA and MAX REASON cannot be increased OR reduced by ANY effects, including backstories and spell costs.",
+        "The spell FLESH REGROWTH enables infinite STAMINA healing for infinite STAMINA expenditure.",
+        "The spell MIND DRAIN restores REASON when used in combat, for limited finite access to safe REASON expenditure."
       ]
+    },
+    "startingStats": {
+      "str": "6",
+      "dex": "6",
+      "per": "4",
+      "knw": "5",
+      "chr": "7",
+      "lck": "4"
     }
   }
 }

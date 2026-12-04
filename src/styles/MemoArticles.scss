@@ -2,10 +2,10 @@
   padding: 12px 16px;
   header {
     p {
-      font-size:14;
+      font-size:14px;
       font-weight:600;
       color:theme-color(shade);
-      margin: 0;
+      margin: 0 0 3px;
     }
     h2 {
       margin: 0;
@@ -16,14 +16,20 @@
       image-rendering: pixelated;
     }
   }
+  h3 {
+    font-size:16px;
+    letter-spacing: -0.015em;
+    margin-block:0 6px;
+  }
   dl {
     display:flex;
     flex-direction: column;
     gap:6px;
-    margin: 0;
+    margin: 0 0 6px;
     list-style-type:square;
     margin-inline-start: 20px;
     line-height: 1.2;
+    font-size:14px;
     dt {
       display:list-item;
     }
@@ -31,6 +37,158 @@
       list-style:circle;
       display:list-item;
       margin-inline-start: 20px;
+      line-height:1.1;
+      margin-block-end:2px;
+    }
+  }
+  &.intimidation-calc {
+    h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size:14px;
+      line-height:1;
+      margin-block:0 6px;
+      font-weight:800;
+      color:theme-color(dark);
+    }
+    .int-stat-input-wrap {
+      display:flex;
+      gap:11px;
+      justify-content: flex-start;
+      label {
+        display:flex;
+        flex-direction:row;
+        gap:5px;
+        align-items: center;
+        span {
+          font-weight: 600;
+          font-size:14px;
+          color:theme-color(shade);
+        }
+        input {
+          font-size:14px;
+          color:theme-color(dark);
+          background-color: theme-color(light);
+          border:2px solid theme-color(dark);
+          padding:2px 0 2px 6px;
+          font-weight:700;
+          &:focus, &:focus-visible {
+            outline:2px solid theme-color(accent);
+            outline:none;
+            box-shadow: 0 0 2px 1px theme-color(accent);
+          }
+        }
+      }
+    }
+    .int-weapon-input-wrap {
+      display:flex;
+      margin-block:8px 6px;
+      position: relative;
+      .intimidation-weapon-button {
+        display: flex;
+        align-items: center;
+        gap:6px;
+        color: theme-color(dark);
+        border:2px solid theme-color(dark);
+        border-bottom-width: 4px;
+        border-radius: 6px;
+        font-size:12px;
+        height:34px;
+        line-height: 1;
+        image-rendering: pixelated;
+        padding-block:6px;
+        padding-inline:12px;
+        position: relative;
+        background-color: theme-color(light);
+        font-weight:600;
+        span {
+          position: relative;
+          background-color: theme-color(light);
+          z-index: 1;
+          line-height: 1;
+          padding:0 2px;
+          display: block;
+        }
+        &:after {
+            content:'';
+            position:absolute;
+            height:30px;
+            //width:60px;
+            inset:0;
+            background-color:transparent;
+            image-rendering: pixelated;
+          }
+          &:hover {
+            cursor: pointer;
+            &:after {
+              background-color:theme-color(dark);
+              -webkit-mask: url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
+              mask: url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
+            }
+          }
+          &:focus-visible, &[data-selected="true"]:focus-visible {
+            outline:2px solid theme-color(accent);
+          }
+          &[data-selected="true"]{
+            border-bottom-width: 2px;
+            height:34px;
+            position: relative;
+            bottom:-2px;
+            &:after {
+              background-color:theme-color(dark);
+              -webkit-mask: url('../assets/shading/gridshade_tight@3x.png') top left / 24px 24px repeat;
+              mask: url('../assets/shading/gridshade_tight@3x.png') top left / 24px 24px repeat;
+            }
+          }
+          &[data-selected="true"]:hover{
+            &:after {
+              background-color:theme-color(dark);
+              -webkit-mask: 
+                url('../assets/shading/gridshade_tight@3x.png') top left / 24px 24px repeat,
+                url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
+              mask: 
+                url('../assets/shading/gridshade_tight@3x.png') top left / 24px 24px repeat,
+                url('../assets/shading/gridshade_loose@3x.png') 2px 0 / 24px 24px repeat;
+            }
+          }
+      }
+    }
+    .int-calc-result {
+      display:flex;
+      gap:10px;
+      span {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width:84px;
+        padding-inline:4px;
+        &.pos {
+          background-color: theme-color(accent);
+          color: theme-color(dark);
+        }
+        &.neg {
+          background-color: theme-color(dark);
+          color: theme-color(light);
+        }
+      }
+    }
+  }
+  &.memo-character {
+    .starting-stat-list {
+      margin-block:0 8px;
+      padding: 0;
+      list-style: none;
+      font-size:14px;
+      display: flex;
+      justify-content: space-between;
+      li {
+        font-weight:600;
+        .starting-stat-label {
+          font-weight:800;
+          color:theme-color(shade);
+        }
+
+      }
+
     }
   }
 }
